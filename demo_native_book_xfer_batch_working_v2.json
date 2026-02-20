@@ -1,0 +1,82 @@
+{
+  "fusion": {
+    "base_url": "https://<pod>.fa.ocs.oraclecloud.com",
+    "api_version": "11.13.18.05",
+    "verify_tls": true,
+    "bearer_token_env": "FUSION_JWT",
+    "timeout_sec": 180
+  },
+  "fbdi": {
+    "template_zip_path": "templates/FixedAssetMassTransfersImportTemplate.zip",
+    "document_account": "fin$/assets$/imports$",
+    "sample_markers": [
+      "IBM IMPLEMENTATION",
+      "VISION SOURCE",
+      "TEST_11"
+    ],
+    "transfers_suffixes": [
+      "FA_TRANSFERS_T.csv",
+      "FA_BOOK_TRANSFERS_INT_T.csv"
+    ],
+    "dists_suffixes": [
+      "FA_TRANSFER_DISTS_T.csv",
+      "FA_BOOK_TRANSFER_DISTS_INT_T.csv"
+    ]
+  },
+  "defaults": {
+    "src_book_type_code": "UK CORP BOOK",
+    "dst_book_type_code": "US CORP BOOK",
+    "transfer_date": "2026-02-17",
+    "transfer_type": "NET_BOOK_VALUE",
+    "transaction_type": "BOOK TRANSFER",
+    "keep_asset_number": false
+  },
+  "distribution_defaults": {
+    "new_units": "-1",
+    "asset_location_segment1": "USA",
+    "asset_location_segment2": "NY",
+    "asset_location_segment3": "NEW YORK",
+    "asset_location_segment4": "NONE",
+    "depreciation_expense_account_segment1": "01",
+    "depreciation_expense_account_segment2": "000",
+    "depreciation_expense_account_segment3": "7360",
+    "depreciation_expense_account_segment4": "0000",
+    "depreciation_expense_account_segment5": "000",
+    "depreciation_expense_account_segment6": "000"
+  },
+  "requests": [
+    {
+      "src_asset_book": "UK CORP BOOK",
+      "dst_asset_book": "US CORP BOOK",
+      "asset_number": "10026",
+      "transfer_date": "2026-02-17"
+    }
+  ],
+  "jobs": {
+    "load_interface": {
+      "enabled": true,
+      "job_package": "<COPY_FROM_UI>",
+      "job_def": "<COPY_FROM_UI>",
+      "params": "<COPY_FROM_UI params string; can include {file_name} {document_account}>"
+    },
+    "post_mass_transfers": {
+      "job_package": "<COPY_FROM_UI>",
+      "job_def": "<COPY_FROM_UI>",
+      "params": "<COPY_FROM_UI params string; include {batch_name}>"
+    },
+    "create_accounting": {
+      "enabled": false,
+      "job_package": "/oracle/apps/ess/financials/subledgerAccounting/shared/",
+      "job_def": "XLAACCPB",
+      "ledgers": [
+        "UK Primary USGAAP USD",
+        "US KY Primary USGAAP USD"
+      ],
+      "params": "Assets,{ledger_name},#NULL,{end_date},F,N,S,Y,N,#NULL,N"
+    }
+  },
+  "poll": {
+    "poll_sec": 15,
+    "poll_timeout_sec": 3600
+  }
+}

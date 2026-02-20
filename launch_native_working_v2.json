@@ -1,0 +1,39 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Native Book Transfer (dry-run build zip)",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/fa_cross_book_transfer_native_working_v2.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "envFile": "${workspaceFolder}/.env",
+      "args": [
+        "--config",
+        "${workspaceFolder}/demo_native_book_xfer_batch_working_v2.json",
+        "--dry-run",
+        "--out-dir",
+        "${workspaceFolder}/_out_fbdi"
+      ]
+    },
+    {
+      "name": "Native Book Transfer (execute)",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/fa_cross_book_transfer_native_working_v2.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "envFile": "${workspaceFolder}/.env",
+      "args": [
+        "--config",
+        "${workspaceFolder}/demo_native_book_xfer_batch_working_v2.json",
+        "--execute",
+        "--out-dir",
+        "${workspaceFolder}/_out_fbdi"
+      ]
+    }
+  ]
+}
