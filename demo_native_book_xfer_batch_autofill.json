@@ -1,0 +1,73 @@
+{
+  "environment": {
+    "base_url": "https://<pod>.fa.ocs.oraclecloud.com",
+    "api_version": "11.13.18.05",
+    "bearer_token_env": "FUSION_JWT",
+    "verify_tls": true
+  },
+  "defaults": {
+    "src_book_type_code": "UK CORP BOOK",
+    "src_ledger_name": "UK Primary USGAAP USD",
+    "dst_book_type_code": "US CORP BOOK",
+    "dst_ledger_name": "US KY Primary USGAAP USD",
+    "transfer_date": "2026-02-17",
+    "transfer_type": "NET_BOOK_VALUE",
+    "keep_asset_number": true
+  },
+  "requests": [
+    {
+      "src_asset_number": "10026"
+    },
+    {
+      "src_asset_number": "10027"
+    }
+  ],
+  "mappings": {
+    "category_id": {},
+    "expense_ccid": {},
+    "location_id": {}
+  },
+  "fbdi": {
+    "document_account": "fin$/assets$/import$",
+    "template_zip_path": "FixedAssetMassTransfersImportTemplate_sample.zip",
+    "transfers_csv_name": "FA_TRANSFERS_T.csv",
+    "transfer_dists_csv_name": "FA_TRANSFER_DISTS_T.csv",
+    "field_map": {
+      "transfers": {
+        "BATCH_NAME": "batch_name",
+        "SRC_ASSET_ID": "src_asset_id",
+        "SRC_BOOK_TYPE_CODE": "src_book_type_code",
+        "DST_BOOK_TYPE_CODE": "dst_book_type_code",
+        "TRANSFER_DATE": "transfer_date",
+        "TRANSFER_TYPE": "transfer_type",
+        "POSTING_STATUS": "posting_status",
+        "KEEP_ASSET_NUMBER": "keep_asset_number",
+        "DST_ASSET_NUMBER": "dst_asset_number"
+      },
+      "transfer_dists": {
+        "BATCH_NAME": "batch_name",
+        "SRC_ASSET_ID": "src_asset_id",
+        "SRC_BOOK_TYPE_CODE": "src_book_type_code",
+        "DST_BOOK_TYPE_CODE": "dst_book_type_code",
+        "DEST_CATEGORY_ID": "dst_category_id",
+        "DEST_EXPENSE_CCID": "dst_expense_ccid",
+        "DEST_LOCATION_ID": "dst_location_id",
+        "DEST_ASSIGNED_TO_PERSON_ID": "dst_assigned_to_person_id",
+        "NEW_UNITS": "dst_new_units"
+      }
+    },
+    "posting_status_value": "NEW"
+  },
+  "ess": {
+    "post_mass_transfers_pkg": "/oracle/apps/ess/financials/assets/tracking/massTransfers",
+    "post_mass_transfers_job": "PostMassTransfers",
+    "post_mass_transfers_params_template": "{src_book_type_code},{batch_name}",
+    "create_acctg_pkg": "/oracle/apps/ess/financials/subledgerAccounting/shared",
+    "create_acctg_job": "XLAACCPB",
+    "create_acctg_params_template": "Assets,{ledger_name},#NULL,{end_date},F,N,S,Y,Y,#NULL,N"
+  },
+  "options": {
+    "poll_seconds": 20,
+    "poll_timeout_seconds": 3600
+  }
+}

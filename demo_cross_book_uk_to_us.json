@@ -1,0 +1,36 @@
+{
+  "source": {
+    "asset_id": 1,
+    "book_type_code": "UK CORP BOOK",
+    "ledger_id": 300000004777026,
+    "ledger_name": "UK Primary USGAAP USD"
+  },
+  "destination": {
+    "book_type_code": "US CORP BOOK",
+    "category_id": 300000005532051,
+    "expense_ccid": 627574,
+    "location_id": 300000004974160,
+    "assigned_to": -1,
+    "ledger_id": 300000004777020,
+    "ledger_name": "US KY Primary USGAAP USD"
+  },
+  "intercompany": {
+    "mode": "auto_balance",
+    "currency_code": "USD",
+    "transaction_type_name": "IC Pay on Behalf",
+    "initiator_dist_ccid": 657806,
+    "recipient_dist_ccid": 1512229
+  },
+  "accounting": {
+    "gl_period": "Feb-26",
+    "accounting_date": "2026-02-14",
+    "transfer_to_gl": false,
+    "post_in_gl": false
+  },
+  "options": {
+    "asset_number_prefix": "XFER_UK_",
+    "verify_tls": true,
+    "poll_interval_sec": 15,
+    "poll_max_attempts": 40
+  }
+}

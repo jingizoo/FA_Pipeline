@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "FA cross-book (DRY RUN) - UK -> US",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/fa_cross_book_transfer_demo.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "envFile": "${workspaceFolder}/.env",
+      "args": [
+        "--config",
+        "${workspaceFolder}/demo_cross_book_uk_to_us.json",
+        "--dry-run"
+      ]
+    },
+    {
+      "name": "FA cross-book (EXECUTE) - UK -> US",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/fa_cross_book_transfer_demo.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "envFile": "${workspaceFolder}/.env",
+      "args": [
+        "--config",
+        "${workspaceFolder}/demo_cross_book_uk_to_us.json",
+        "--execute"
+      ]
+    }
+  ]
+}

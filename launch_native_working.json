@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "FA Native Book Transfer - Dry Run",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/fa_cross_book_transfer_native_working.py",
+      "args": [
+        "--config",
+        "${workspaceFolder}/demo_native_book_xfer_batch_working.json",
+        "--dry-run",
+        "--out-dir",
+        "${workspaceFolder}/_out_fbdi"
+      ],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "FA Native Book Transfer - Execute",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/fa_cross_book_transfer_native_working.py",
+      "args": [
+        "--config",
+        "${workspaceFolder}/demo_native_book_xfer_batch_working.json",
+        "--execute",
+        "--out-dir",
+        "${workspaceFolder}/_out_fbdi"
+      ],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

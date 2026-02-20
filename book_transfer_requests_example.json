@@ -1,0 +1,18 @@
+{
+  "requests": [
+    {
+      "src_book_type_code": "UK CORP BOOK",
+      "src_asset_number": "10026",
+      "dst_book_type_code": "US CORP BOOK",
+      "transfer_date": "2026-02-17"
+    },
+    {
+      "src_book_type_code": "UK CORP BOOK",
+      "src_asset_number": "10027",
+      "dst_book_type_code": "US CORP BOOK",
+      "transfer_date": "2026-02-17",
+      "keep_asset_number": false,
+      "dst_asset_number": "XFER_UK_10027_20260217"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "FA Native Cross-Book Transfer (Batch Autofill)",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/main/python/general/fa_cross_book_transfer_native_batch_v1.py",
+      "args": [
+        "--config",
+        "${workspaceFolder}/src/main/python/general/demo_native_book_xfer_batch_autofill.json"
+      ],
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        "FUSION_JWT": "${env:FUSION_JWT}"
+      }
+    }
+  ]
+}
