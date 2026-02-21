@@ -78,7 +78,7 @@
     "create_accounting": {
       "enabled": false,
       "job_package": "/oracle/apps/ess/financials/commonModules/shared/common/essJobs/",
-      "job_def": "XLAACCPB",
+      "job_def": "XLAFSNAPRPT",
       "params": "Assets,UK Primary USGAAP USD,#NULL,2026-02-17,F,All,S,N,N,N,#NULL"
     }
   }

@@ -1,0 +1,109 @@
+{
+  "mode": "api",
+  "fusion": {
+    "base_url": "https://<pod>.fa.<region>.oraclecloud.com",
+    "api_version": "11.13.18.05"
+  },
+  "options": {
+    "out_dir": "./out",
+    "debug": true,
+    "verify_tls": true,
+    "batch_prefix": "BOOK_XFER",
+    "poll_interval_sec": 15,
+    "poll_max_attempts": 120
+  },
+  "api_defaults": {
+    "book_transfer_type_code": "NBV",
+    "cost_basis_code": "COST_RESERVE_SRC",
+    "use_dest_cat_deprn_rules_flag": "Y",
+    "use_xfr_date_as_dpis_flag": "N",
+    "copy_dff_flag": "Y",
+    "copy_asset_key_flag": "Y",
+    "create_new_asset_flag": "Y",
+    "copy_source_lines_flag": "N",
+    "conversion_rate_type": "",
+    "transaction_units_tbl": "-1,1",
+    "expense_ccid_tbl": "<SRC_EXP_CCID>,<DST_EXP_CCID>",
+    "location_ccid_tbl": "<SRC_LOC_ID>,<DST_LOC_ID>",
+    "assigned_to_tbl": "",
+    "src_distribution_id_tbl": "null,1"
+  },
+  "requests": [
+    {
+      "asset_id": 101533,
+      "source_book": "US CORP BOOK",
+      "dest_book": "UK CORP BOOK",
+      "transaction_date": "2026-02-10",
+      "api_params": {
+        "expense_ccid_tbl": "627574,1744531",
+        "location_ccid_tbl": "3000000004974160,1002",
+        "src_distribution_id_tbl": "null,1"
+      },
+      "asset_book": "US CORP BOOK",
+      "asset_number": "101533",
+      "transaction_type": "BOOK TRANSFER",
+      "posting_status": "POST",
+      "transaction_name": "BOOK TRANSFER",
+      "keep_asset_number": "Y",
+      "dist_by_header": {
+        "Employee Email Address": "user@company.com",
+        "Asset Location Segment1": "US",
+        "Asset Location Segment2": "NY",
+        "Expense Account Segment1": "01",
+        "Expense Account Segment2": "6500"
+      }
+    }
+  ],
+  "fbdi": {
+    "template_zip_path": "./FixedAssetMassTransfersImportTemplate.zip",
+    "document_account": "fin$/assets$/imports$",
+    "transfers_entry_candidates": [
+      "FixedAssetMassTransfersImportTemplate/FA_BOOK_TRANSFERS_INT_T.csv",
+      "FA_BOOK_TRANSFERS_INT_T.csv"
+    ],
+    "dists_entry_candidates": [
+      "FixedAssetMassTransfersImportTemplate/FA_TRANSFER_DISTS_T.csv",
+      "FA_TRANSFER_DISTS_T.csv"
+    ]
+  },
+  "defaults": {
+    "transaction_type": "BOOK TRANSFER",
+    "posting_status": "POST",
+    "transaction_name": "BOOK TRANSFER",
+    "keep_asset_number": "Y"
+  },
+  "dist_defaults": {
+    "new_units": "1",
+    "by_header": {
+      "Employee Email Address": "<employee@company.com>",
+      "Asset Location Segment1": "<loc_seg1>",
+      "Asset Location Segment2": "<loc_seg2>",
+      "Expense Account Segment1": "<exp_seg1>",
+      "Expense Account Segment2": "<exp_seg2>"
+    }
+  },
+  "jobs": {
+    "load_interface": {
+      "enabled": true,
+      "job_package_name": "/oracle/apps/ess/financials/commonModules/shared/common/interfaceLoader/",
+      "job_def_name": "InterfaceLoaderController",
+      "ess_parameters": "<FILL_FROM_UI_Load_Interface_File_for_Import>"
+    },
+    "post_mass_transfers": {
+      "job_package_name": "<FILL_FROM_UI_Post_Mass_Transfers_JOB_PACKAGE>",
+      "job_def_name": "<FILL_FROM_UI_Post_Mass_Transfers_JOB_DEF>",
+      "ess_parameters": "<FILL_FROM_UI_Post_Mass_Transfers_parameters>"
+    }
+  },
+  "post_transfer_jobs": [
+    {
+      "enabled": false,
+      "name": "Create Accounting (optional)",
+      "job_package_name": "/oracle/apps/ess/financials/commonModules/shared/common/essJobs/",
+      "job_def_name": "XLAACCPB",
+      "ess_parameters": "<FILL_FROM_UI_or_existing_working_params>",
+      "poll_interval_sec": 15,
+      "poll_max_attempts": 240
+    }
+  ]
+}

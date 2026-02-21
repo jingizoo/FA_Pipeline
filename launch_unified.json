@@ -1,0 +1,31 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "FA Cross-Book Transfer (UNIFIED) \u2014 DRY RUN",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/main/python/general/fa_cross_book_transfer_unified.py",
+      "console": "integratedTerminal",
+      "args": [
+        "--config",
+        "${workspaceFolder}/src/main/python/general/demo_cross_book_xfer_unified.json",
+        "--dry-run",
+        "--debug"
+      ]
+    },
+    {
+      "name": "FA Cross-Book Transfer (UNIFIED) \u2014 EXECUTE",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/main/python/general/fa_cross_book_transfer_unified.py",
+      "console": "integratedTerminal",
+      "args": [
+        "--config",
+        "${workspaceFolder}/src/main/python/general/demo_cross_book_xfer_unified.json",
+        "--execute",
+        "--debug"
+      ]
+    }
+  ]
+}
